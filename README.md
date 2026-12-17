@@ -298,3 +298,58 @@ Resumes can contain personal information, so they should be handled carefully. A
 The application can read supported resume formats, extract structured information using an LLM, compare candidates against a job description, and display a ranked list of results.
 
 The next stage is to make the analysis more consistent, testable, and reliable.
+
+## Prompt Engineering Basics
+
+Prompt engineering is the practice of giving a language model clear instructions and constraints so it produces a predictable response.
+
+A useful prompt commonly defines:
+
+* **Role:** The behavior or expertise the model should use.
+* **Task:** The exact action the model must perform.
+* **Constraints:** Rules that limit the answer.
+* **Output format:** The required response structure.
+* **Examples:** Input and output patterns that demonstrate the expected behavior.
+* **Fallback:** What the model should return when the input does not fit.
+
+### Example: Support Issue Classification
+
+The Week 2 Day 1 exercise sends this structured prompt to Groq:
+
+```text
+ROLE:
+You are a support assistant for a mobile/laptop company.
+
+TASK:
+Classify the user's complaint.
+
+CONSTRAINTS:
+Use one of these categories: billing, technical, return, or OTHER.
+
+OUTPUT FORMAT:
+Return exactly one word.
+
+FALLBACK:
+Return OTHER when the complaint is unrelated to the categories.
+
+USER COMPLAINT:
+My laptop is not working.
+```
+
+The expected output is:
+
+```text
+technical
+```
+
+The implementation is in [week2/day1/prompt_engineering.py](week2/day1/prompt_engineering.py), with setup notes in [week2/day1/README.md](week2/day1/README.md).
+
+### API Credentials
+
+Create a local `.env` file and add:
+
+```text
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+The `.env` file is excluded by `.gitignore`. Do not commit real API keys, credentials, virtual environments, or local secret files.
